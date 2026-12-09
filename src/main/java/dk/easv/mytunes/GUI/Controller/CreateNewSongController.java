@@ -19,9 +19,8 @@ import javafx.stage.Stage;
 
 import java.io.File;
 
-/**
- * Controller for the New/Edit Song dialog (CreateNewSong.fxml).
- * Used for creating a song, or for editing one when setSongToEdit is called.!!!!!
+ /*
+ Controller for the New/Edit Song
  */
 public class CreateNewSongController {
 
@@ -34,7 +33,6 @@ public class CreateNewSongController {
     private SongModel songModel;
     private Song songToEdit;
     private File chosenFile;
-    private MediaPlayer durationProbe;
 
     @FXML
     public void initialize() {

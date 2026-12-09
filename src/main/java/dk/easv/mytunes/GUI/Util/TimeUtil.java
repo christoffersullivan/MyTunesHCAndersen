@@ -4,13 +4,13 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.util.Callback;
 
-/**
- * Helpers for song durations (stored as seconds, shown as m:ss).
+ /*
+ Helpers for song durations
  */
 public class TimeUtil {
 
-    /**
-     * Formats seconds as m:ss.
+     /*
+     Seconds as m:ss.
      */
     public static String format(double totalSeconds) {
         int rounded = (int) Math.round(totalSeconds);

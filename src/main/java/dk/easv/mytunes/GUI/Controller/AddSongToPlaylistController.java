@@ -18,9 +18,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
-/**
- * Controller for the "Add a song to a playlist" dialog (AddSongToPlaylist.fxml).
- * The song is added to the end of the playlist.!!!!!!
+/*
+ Controller for the "Add a song to a playlist"
  */
 public class AddSongToPlaylistController {
 

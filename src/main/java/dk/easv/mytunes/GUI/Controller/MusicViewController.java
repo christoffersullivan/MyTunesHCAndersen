@@ -27,17 +27,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Controller for the main window (MusicView.fxml).
- *
- * The right-hand table shows the songs of the selected playlist (in playlist order).
- * When no playlist is selected it shows all songs - Ctrl+click the selected playlist to deselect it.
+ /*
+ Controller for the main window
  */
 public class MusicViewController {
 
     // Songs
     @FXML private TableView<Song> tblSongs;
-    @FXML private TableColumn<Song, String> colSongTitle, colArtist;
+    @FXML private TableColumn<Song, String> colSongTitle, colArtist, colGenre;
     @FXML private TableColumn<Song, Double> colTime;
     @FXML private Button btnNewSong, btnEditSong, btnDeleteSong, btnAddSong, btnRemoveSong;
     @FXML private TextField txtFilter;
@@ -142,6 +139,7 @@ public class MusicViewController {
     private void setupColumns() {
         colSongTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
+        colGenre.setCellValueFactory(new PropertyValueFactory<>("genre"));
         colTime.setCellValueFactory(new PropertyValueFactory<>("time"));
         colTime.setCellFactory(TimeUtil.timeCellFactory());
 

@@ -9,8 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-/**
- * Controller for the "Edit Playlist" dialog (EditPlaylist.fxml). Only the name can be edited.
+ /*
+ Controller for the "Edit Playlist"
  */
 public class EditPlaylistController {
 

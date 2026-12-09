@@ -27,7 +27,7 @@ public interface IPlaylistDataAccess {
     List<Song> getSongsInPlaylist(Playlist playlist) throws Exception;
 
     /*
-    add song ti playlist.
+    add song to playlist.
      */
     void addSongToPlaylist(Playlist playlist, Song song) throws Exception;
 
