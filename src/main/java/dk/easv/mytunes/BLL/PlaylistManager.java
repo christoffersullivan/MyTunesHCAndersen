@@ -1,7 +1,6 @@
 package dk.easv.mytunes.BLL;
 
 // Project imports
-
 import dk.easv.mytunes.BE.Playlist;
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.DAL.IPlaylistDataAccess;

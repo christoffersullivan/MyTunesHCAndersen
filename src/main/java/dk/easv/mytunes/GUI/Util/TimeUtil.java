@@ -1,5 +1,6 @@
 package dk.easv.mytunes.GUI.Util;
 
+// Java imports
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.util.Callback;

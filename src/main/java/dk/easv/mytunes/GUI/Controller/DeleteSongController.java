@@ -1,9 +1,12 @@
 package dk.easv.mytunes.GUI.Controller;
 
+// Project imports
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.BLL.SongManager;
 import dk.easv.mytunes.GUI.Model.SongModel;
 import dk.easv.mytunes.GUI.Util.AlertUtil;
+
+// Java imports
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

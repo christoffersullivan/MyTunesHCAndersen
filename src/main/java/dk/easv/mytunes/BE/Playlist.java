@@ -6,14 +6,15 @@ public class Playlist {
     private int id;
     private String name;
 
-    /*
-     setters and getters for id and name.
-     */
+
     public Playlist(int id, String name) {
         this.id = id;
         this.name = name;
     }
 
+    /*
+    setters and getters for id and name.
+    */
     public int getId() {
         return id;
     }

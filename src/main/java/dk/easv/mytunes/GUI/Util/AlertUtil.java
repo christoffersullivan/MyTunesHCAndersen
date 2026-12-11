@@ -1,8 +1,8 @@
 package dk.easv.mytunes.GUI.Util;
 
+// Java imports
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-
 import java.util.Optional;
 
 

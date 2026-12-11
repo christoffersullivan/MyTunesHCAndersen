@@ -1,11 +1,13 @@
 package dk.easv.mytunes.GUI.Model;
 
+// Project imports
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.BLL.SongManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 
+// Java imports
 import java.io.File;
 import java.io.IOException;
 

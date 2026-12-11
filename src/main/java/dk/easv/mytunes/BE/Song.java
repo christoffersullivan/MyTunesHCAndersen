@@ -11,9 +11,6 @@ public class Song {
     private String filePath;
 
 
-    /*
-    setters for song information.
-     */
     public Song(int id, String title, String artist, String genre, double time, String filePath) {
         this.id = id;
         this.title = title;
@@ -24,7 +21,7 @@ public class Song {
     }
 
     /*
-    getter to get information of songs.
+    getter and setters to get information of songs.
      */
     public int getId() {
         return id;
