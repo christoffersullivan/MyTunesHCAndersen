@@ -6,8 +6,8 @@ import dk.easv.mytunes.GUI.Model.PlaylistModel;
 import dk.easv.mytunes.GUI.Model.SongModel;
 import dk.easv.mytunes.GUI.Util.AlertUtil;
 import dk.easv.mytunes.GUI.Util.TimeUtil;
-import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,36 +21,50 @@ import javafx.scene.media.MediaPlayer;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.collections.ListChangeListener;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
- /*
- Controller for the main window
- */
+/*
+Controller for the main window
+*/
 public class MusicViewController {
 
     // Songs
-    @FXML private TableView<Song> tblSongs;
-    @FXML private TableColumn<Song, String> colSongTitle, colArtist, colGenre;
-    @FXML private TableColumn<Song, Double> colTime;
-    @FXML private Button btnNewSong, btnEditSong, btnDeleteSong, btnAddSong, btnRemoveSong;
-    @FXML private TextField txtFilter;
-    @FXML private Button btnFilter;
+    @FXML
+    private TableView<Song> tblSongs;
+    @FXML
+    private TableColumn<Song, String> colSongTitle, colArtist, colGenre;
+    @FXML
+    private TableColumn<Song, Double> colTime;
+    @FXML
+    private Button btnNewSong, btnEditSong, btnDeleteSong, btnAddSong, btnRemoveSong;
+    @FXML
+    private TextField txtFilter;
+    @FXML
+    private Button btnFilter;
 
     // Playlists
-    @FXML private TableView<Playlist> tblPlaylists;
-    @FXML private TableColumn<Playlist, Integer> colPlaylistNumber;
-    @FXML private TableColumn<Playlist, String> colPlaylistName;
-    @FXML private Button btnCreatePlaylist, btnEditPlaylist, btnDeletePlaylist;
-    @FXML private Label lblSelectedPlaylist;
+    @FXML
+    private TableView<Playlist> tblPlaylists;
+    @FXML
+    private TableColumn<Playlist, Integer> colPlaylistNumber;
+    @FXML
+    private TableColumn<Playlist, String> colPlaylistName;
+    @FXML
+    private Button btnCreatePlaylist, btnEditPlaylist, btnDeletePlaylist;
+    @FXML
+    private Label lblSelectedPlaylist;
 
     // Player
-    @FXML private Button btnPlayPause;
-    @FXML private Label lblCurrentTime, lblFullTime, lblNowPlayingTitle, lblNowPlayingArtist;
-    @FXML private Slider sldTime, sldVolume;
+    @FXML
+    private Button btnPlayPause;
+    @FXML
+    private Label lblCurrentTime, lblFullTime, lblNowPlayingTitle, lblNowPlayingArtist;
+    @FXML
+    private Slider sldTime, sldVolume;
 
     private static final String PLAY_TEXT = "▶";
     private static final String PAUSE_TEXT = "⏸";
@@ -117,7 +131,7 @@ public class MusicViewController {
             }
 
             updateButtonStates();
-});
+        });
 
 
         tblSongs.getSelectionModel().selectedItemProperty().addListener(
@@ -154,9 +168,10 @@ public class MusicViewController {
         });
         colPlaylistNumber.setSortable(false);
     }
-/*
-volume slider settings.
- */
+
+    /*
+    volume slider settings.
+     */
     private void setupPlayerControls() {
         sldVolume.setMin(0);
         sldVolume.setMax(1);
@@ -192,9 +207,9 @@ volume slider settings.
     }
 
 
-/*
-opening of new windows.
- */
+    /*
+    opening of new windows.
+     */
     @FXML
     private void handleNewSong(ActionEvent event) {
         try {

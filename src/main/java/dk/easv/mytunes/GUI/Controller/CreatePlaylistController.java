@@ -11,8 +11,10 @@ import javafx.stage.Stage;
 
 public class CreatePlaylistController {
 
-    @FXML private TextField txtPlaylistName;
-    @FXML private Button btnCreate, btnCancel;
+    @FXML
+    private TextField txtPlaylistName;
+    @FXML
+    private Button btnCreate, btnCancel;
 
     private PlaylistModel playlistModel;
 

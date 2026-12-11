@@ -1,6 +1,7 @@
 package dk.easv.mytunes.BLL;
 
 // Project imports
+
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.DAL.ISongDataAccess;
 import dk.easv.mytunes.DAL.db.SongDAO_DB;
@@ -18,15 +19,15 @@ import java.util.List;
 
 public class SongManager {
 
-  /*
-  the folder where song files get saved.
-   */
+    /*
+    the folder where song files get saved.
+     */
     private static final String MUSIC_FOLDER = "music";
 
     private ISongDataAccess songDAO;
 
     /*
-    creates new songmanger, and connects to database through songDAO_DB.
+    creates new song manager, and connects to database through SongDAO_DB.
      */
     public SongManager() throws IOException {
         songDAO = new SongDAO_DB();

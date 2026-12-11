@@ -23,11 +23,16 @@ import javafx.stage.Stage;
  */
 public class AddSongToPlaylistController {
 
-    @FXML private TextField txtSearchSong;
-    @FXML private TableView<Song> tblSongs;
-    @FXML private TableColumn<Song, String> colSongTitle, colArtist;
-    @FXML private TableColumn<Song, Double> colTime;
-    @FXML private Button btnSave, btnCancel;
+    @FXML
+    private TextField txtSearchSong;
+    @FXML
+    private TableView<Song> tblSongs;
+    @FXML
+    private TableColumn<Song, String> colSongTitle, colArtist;
+    @FXML
+    private TableColumn<Song, Double> colTime;
+    @FXML
+    private Button btnSave, btnCancel;
 
     private PlaylistModel playlistModel;
     private Playlist playlist;

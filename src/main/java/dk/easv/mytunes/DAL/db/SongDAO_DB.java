@@ -1,6 +1,7 @@
 package dk.easv.mytunes.DAL.db;
 
 // Project imports
+
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.DAL.ISongDataAccess;
 
@@ -15,7 +16,8 @@ public class SongDAO_DB implements ISongDataAccess {
 
     private DBConnector dbConnector = new DBConnector();
 
-    public SongDAO_DB() throws IOException {}
+    public SongDAO_DB() throws IOException {
+    }
 
     @Override
     public List<Song> getAllSongs() throws Exception {
@@ -24,8 +26,7 @@ public class SongDAO_DB implements ISongDataAccess {
 
         try (Connection conn = dbConnector.getConnection();
              Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql))
-        {
+             ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 allSongs.add(new Song(
                         rs.getInt("Id"),
@@ -36,9 +37,7 @@ public class SongDAO_DB implements ISongDataAccess {
                         rs.getString("FilePath")));
             }
             return allSongs;
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not get songs from database", ex);
         }
     }
@@ -48,8 +47,7 @@ public class SongDAO_DB implements ISongDataAccess {
         String sql = "INSERT INTO dbo.Song (Title, Artist, Category, SongLength, FilePath) VALUES (?,?,?,?,?);";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, song.getTitle());
             stmt.setString(2, song.getArtist());
             stmt.setString(3, song.getGenre());
@@ -70,9 +68,7 @@ public class SongDAO_DB implements ISongDataAccess {
 
             return new Song(id, song.getTitle(), song.getArtist(), song.getGenre(),
                     song.getTime(), song.getFilePath());
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not create song", ex);
         }
     }
@@ -82,8 +78,7 @@ public class SongDAO_DB implements ISongDataAccess {
         String sql = "UPDATE dbo.Song SET Title = ?, Artist = ?, Category = ?, SongLength = ?, FilePath = ? WHERE Id = ?;";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, song.getTitle());
             stmt.setString(2, song.getArtist());
             stmt.setString(3, song.getGenre());
@@ -92,9 +87,7 @@ public class SongDAO_DB implements ISongDataAccess {
             stmt.setInt(6, song.getId());
 
             stmt.executeUpdate();
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not update song", ex);
         }
     }
@@ -107,8 +100,7 @@ public class SongDAO_DB implements ISongDataAccess {
             try (PreparedStatement removeFromPlaylists =
                          conn.prepareStatement("DELETE FROM dbo.PlaylistSong WHERE SongId = ?;");
                  PreparedStatement deleteSong =
-                         conn.prepareStatement("DELETE FROM dbo.Song WHERE Id = ?;"))
-            {
+                         conn.prepareStatement("DELETE FROM dbo.Song WHERE Id = ?;")) {
                 removeFromPlaylists.setInt(1, song.getId());
                 removeFromPlaylists.executeUpdate();
 
@@ -116,15 +108,11 @@ public class SongDAO_DB implements ISongDataAccess {
                 deleteSong.executeUpdate();
 
                 conn.commit();
-            }
-            catch (SQLException ex)
-            {
+            } catch (SQLException ex) {
                 conn.rollback();
                 throw ex;
             }
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not delete song", ex);
         }
     }

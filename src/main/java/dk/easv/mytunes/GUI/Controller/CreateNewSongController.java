@@ -7,28 +7,27 @@ import dk.easv.mytunes.GUI.Util.AlertUtil;
 import dk.easv.mytunes.GUI.Util.TimeUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
+import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
 
- /*
- Controller for the New/Edit Song
- */
+/*
+Controller for the New/Edit Song
+*/
 public class CreateNewSongController {
 
-    @FXML private Label lblHeading;
-    @FXML private TextField txtSongTitle, txtArtist, txtTime;
-    @FXML private ComboBox<String> cmbCategory;
-    @FXML private ListView<String> lstSongFile;
-    @FXML private Button btnChooseFile, btnSave, btnCancel;
+    @FXML
+    private Label lblHeading;
+    @FXML
+    private TextField txtSongTitle, txtArtist, txtTime;
+    @FXML
+    private ComboBox<String> cmbCategory;
+    @FXML
+    private ListView<String> lstSongFile;
+    @FXML
+    private Button btnChooseFile, btnSave, btnCancel;
 
     private SongModel songModel;
     private Song songToEdit;
@@ -114,17 +113,17 @@ public class CreateNewSongController {
             AlertUtil.showWarning("Please choose a song file (mp3 or wav).");
             return;
         }
-            try {
-                String filePath;
-                if (songToEdit != null) {
-                    filePath = songToEdit.getFilePath();
-                } else {
-                    filePath = null;
-                }
+        try {
+            String filePath;
+            if (songToEdit != null) {
+                filePath = songToEdit.getFilePath();
+            } else {
+                filePath = null;
+            }
 
-                if (chosenFile != null) {
-                    filePath = songModel.importSongFile(chosenFile);
-                }
+            if (chosenFile != null) {
+                filePath = songModel.importSongFile(chosenFile);
+            }
 
             if (songToEdit == null) {
                 songModel.createSong(new Song(-1, title, artist, category, time, filePath));

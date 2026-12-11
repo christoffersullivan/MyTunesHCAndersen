@@ -1,6 +1,7 @@
 package dk.easv.mytunes.DAL.db;
 
 // Project imports
+
 import dk.easv.mytunes.BE.Playlist;
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.DAL.IPlaylistDataAccess;
@@ -16,7 +17,8 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     private DBConnector dbConnector = new DBConnector();
 
-    public PlaylistDAO_DB() throws IOException {}
+    public PlaylistDAO_DB() throws IOException {
+    }
 
     @Override
     public List<Playlist> getAllPlaylists() throws Exception {
@@ -25,15 +27,12 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
         try (Connection conn = dbConnector.getConnection();
              Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql))
-        {
+             ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 playlists.add(new Playlist(rs.getInt("Id"), rs.getString("Name")));
             }
             return playlists;
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not get playlists from database", ex);
         }
     }
@@ -43,8 +42,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         String sql = "INSERT INTO dbo.Playlist (Name) VALUES (?);";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, playlist.getName());
             stmt.executeUpdate();
 
@@ -55,9 +53,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 }
             }
             return new Playlist(id, playlist.getName());
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not create playlist", ex);
         }
     }
@@ -67,14 +63,11 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         String sql = "UPDATE dbo.Playlist SET Name = ? WHERE Id = ?;";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, playlist.getName());
             stmt.setInt(2, playlist.getId());
             stmt.executeUpdate();
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not update playlist", ex);
         }
     }
@@ -86,8 +79,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
             try (PreparedStatement removeSongs =
                          conn.prepareStatement("DELETE FROM dbo.PlaylistSong WHERE PlaylistId = ?;");
                  PreparedStatement deletePlaylist =
-                         conn.prepareStatement("DELETE FROM dbo.Playlist WHERE Id = ?;"))
-            {
+                         conn.prepareStatement("DELETE FROM dbo.Playlist WHERE Id = ?;")) {
                 removeSongs.setInt(1, playlist.getId());
                 removeSongs.executeUpdate();
 
@@ -95,15 +87,11 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 deletePlaylist.executeUpdate();
 
                 conn.commit();
-            }
-            catch (SQLException ex)
-            {
+            } catch (SQLException ex) {
                 conn.rollback();
                 throw ex;
             }
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not delete playlist", ex);
         }
     }
@@ -118,8 +106,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 "ORDER BY ps.SongOrder;";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, playlist.getId());
 
             try (ResultSet rs = stmt.executeQuery()) {
@@ -134,9 +121,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 }
             }
             return songs;
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not get songs in playlist", ex);
         }
     }
@@ -148,15 +133,12 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 "SELECT ?, ?, ISNULL(MAX(SongOrder), 0) + 1 FROM dbo.PlaylistSong WHERE PlaylistId = ?;";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, playlist.getId());
             stmt.setInt(2, song.getId());
             stmt.setInt(3, playlist.getId());
             stmt.executeUpdate();
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not add song to playlist", ex);
         }
     }
@@ -166,14 +148,11 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         String sql = "DELETE FROM dbo.PlaylistSong WHERE PlaylistId = ? AND SongId = ?;";
 
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql))
-        {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, playlist.getId());
             stmt.setInt(2, song.getId());
             stmt.executeUpdate();
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new Exception("Could not remove song from playlist", ex);
         }
     }

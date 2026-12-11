@@ -13,12 +13,14 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 
-
 public class DeleteSongController {
 
-    @FXML private TextField txtSearchSong;
-    @FXML private ListView<Song> lstSongs;
-    @FXML private Button btnConfirm, btnCancel;
+    @FXML
+    private TextField txtSearchSong;
+    @FXML
+    private ListView<Song> lstSongs;
+    @FXML
+    private Button btnConfirm, btnCancel;
 
     private SongModel songModel;
 

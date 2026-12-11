@@ -1,6 +1,7 @@
 package dk.easv.mytunes.DAL;
 
 // Project imports
+
 import dk.easv.mytunes.BE.Playlist;
 import dk.easv.mytunes.BE.Song;
 
@@ -13,7 +14,9 @@ updates on playlists.
 public interface IPlaylistDataAccess {
 
     List<Playlist> getAllPlaylists() throws Exception;
+
     Playlist createPlaylist(Playlist newPlaylist) throws Exception;
+
     void updatePlaylist(Playlist playlist) throws Exception;
 
     /*

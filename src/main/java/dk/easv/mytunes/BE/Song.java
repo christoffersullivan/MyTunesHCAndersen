@@ -54,9 +54,9 @@ public class Song {
         this.genre = genre;
     }
 
-   /*
-   song timer.
-    */
+    /*
+    song timer.
+     */
     public double getTime() {
         return time;
     }

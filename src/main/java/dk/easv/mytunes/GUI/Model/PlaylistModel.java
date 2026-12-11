@@ -1,6 +1,7 @@
 package dk.easv.mytunes.GUI.Model;
 
 // Project Imports
+
 import dk.easv.mytunes.BE.Playlist;
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.BLL.PlaylistManager;

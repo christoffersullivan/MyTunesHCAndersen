@@ -9,13 +9,15 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
- /*
- Controller for the "Edit Playlist"
- */
+/*
+Controller for the "Edit Playlist"
+*/
 public class EditPlaylistController {
 
-    @FXML private TextField txtPlaylistName;
-    @FXML private Button btnConfirm, btnCancel;
+    @FXML
+    private TextField txtPlaylistName;
+    @FXML
+    private Button btnConfirm, btnCancel;
 
     private PlaylistModel playlistModel;
     private Playlist playlist;

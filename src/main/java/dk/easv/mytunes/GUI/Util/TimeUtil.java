@@ -4,14 +4,14 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.util.Callback;
 
- /*
- Helpers for song durations
- */
+/*
+Helpers for song durations
+*/
 public class TimeUtil {
 
-     /*
-     Seconds as m:ss.
-     */
+    /*
+    Seconds as m:ss.
+    */
     public static String format(double totalSeconds) {
         int rounded = (int) Math.round(totalSeconds);
         return String.format("%d:%02d", rounded / 60, rounded % 60);

@@ -1,6 +1,7 @@
 package dk.easv.mytunes.BLL;
 
 // Project imports
+
 import dk.easv.mytunes.BE.Playlist;
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.DAL.IPlaylistDataAccess;
@@ -14,16 +15,17 @@ import java.util.List;
 public class PlaylistManager {
 
     private IPlaylistDataAccess playlistDAO;
-/*
- create new playlist maneger and gets information from DAL through playListDAO_DB.
- */
+
+    /*
+     create new playlist maneger and gets information from DAL through playListDAO_DB.
+     */
     public PlaylistManager() throws IOException {
         playlistDAO = new PlaylistDAO_DB();
     }
 
-/*
- a getter to get all playlists from database in an array, through playLisyDAO.
- */
+    /*
+     a getter to get all playlists from database in an array, through playLisyDAO.
+     */
     public List<Playlist> getAllPlaylists() throws Exception {
         return playlistDAO.getAllPlaylists();
     }
@@ -57,9 +59,9 @@ public class PlaylistManager {
         return playlistDAO.getSongsInPlaylist(playlist);
     }
 
-   /*
-    checks if a song already exist, if it does exist it returns false, and if it returns true it adds the song.
-    */
+    /*
+     checks if a song already exist, if it does exist it returns false, and if it returns true it adds the song.
+     */
     public boolean addSongToPlaylist(Playlist playlist, Song song) throws Exception {
         for (Song existing : playlistDAO.getSongsInPlaylist(playlist)) {
             if (existing.getId() == song.getId()) {
